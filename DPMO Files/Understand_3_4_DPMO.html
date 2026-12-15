@@ -1,0 +1,649 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Understand 3.4 DPMO</title><style>body{font:17px system-ui,sans-serif;color:#163047;background:#f1f5f7;max-width:1000px;margin:30px auto;padding:0 20px}section{background:white;padding:24px;border-radius:12px;margin:18px 0}h1{font-size:30px}h2{font-size:21px}label{display:block;margin:16px 0}input{width:100%;accent-color:#087f83}select,button{font:inherit;padding:8px}svg{width:100%;height:auto} .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.metrics div{background:#eef5f5;padding:14px;border-radius:8px}.metrics strong{display:block;font-size:24px;color:#087f83}small{color:#526575}button{cursor:pointer}table{border-collapse:collapse;width:100%;background:white;font-size:15px}td,th{padding:10px;border:1px solid #ccd7df;text-align:left}th{background:#163047;color:white}code{overflow-wrap:anywhere}h2{margin-top:36px}a{color:#086a80}@media print{body{background:white}section{break-inside:avoid}button,input,select{display:none}}</style><body><h1 id="understand-3.4-dpmo-lean-six-sigma">Understand 3.4 DPMO — Lean
+Six Sigma</h1>
+<p>A self-study and corporate demonstration guide. All examples are
+illustrative.</p>
+<h2 id="normal-distribution-and-standard-deviation">1. Normal
+distribution and standard deviation</h2>
+<p>The mean (μ) describes the center; standard deviation (σ) describes
+spread. For a normal distribution, approximately 68.27%, 95.45% and
+99.73% of observations lie within ±1σ, ±2σ and ±3σ respectively. The
+remaining probability lies in the tails. A probability multiplied by one
+million gives expected defects per million modeled opportunities.</p>
+<h2 id="specification-limits-and-sigma-levels">2. Specification limits
+and sigma levels</h2>
+<p>LSL and USL are lower and upper specification limits. For an
+initially centered process, a sigma level Z means each specification is
+Z standard deviations from the mean. A centered six-sigma process has a
+specification width of 12σ. SPC control limits are different: they are
+typically ±3 standard deviations of the plotted statistic, not customer
+specifications.</p>
+<h2 id="understand-3.4-dpmo-interactively">3. Understand 3.4 DPMO
+interactively</h2>
+<p>Use the interactive controls below.</p>
+<section><label>Initial sigma level <select id="z"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option></select></label><label>Mean shift: <b id="sv"></b>σ<input id="s" type="range" min="-3" max="3" step="0.1" value="1.5"></label><svg id="plot" viewBox="0 0 800 300" role="img" aria-label="Normal distribution with fixed specification limits"></svg><p><span style="color:#64748b">Dashed: centered process</span> · <span style="color:#087f83">Solid: shifted process</span> · <span style="color:#c24141">Red: specification limits</span></p><div class="metrics"><div>Total DPMO<strong id="dp"></strong></div><div>Opportunity yield<strong id="yield"></strong></div><div>Distance to LSL (signed)<strong id="lo"></strong></div><div>Distance to USL (signed)<strong id="hi"></strong></div></div><div class="metrics"><div>Nearest signed margin<strong id="near"></strong></div><div>Farthest signed margin<strong id="far"></strong></div><div>Left-tail DPMO<strong id="left"></strong></div><div>Right-tail DPMO<strong id="right"></strong></div></div><p id="calc"></p><h3>Magnified nearer tail (density rescaled)</h3><svg id="zoom" viewBox="0 0 800 220" role="img" aria-label="Magnified nearer tail"></svg><p id="formula"></p><button id="reset">Reset to 6σ / 1.5σ shift</button></section>
+<p>The interactive version compares original and shifted distributions
+with fixed specification limits, a sigma-level selector (1–6), a signed
+mean-shift slider (−3 to +3), shaded defect tails, a magnified tail
+graph, live DPMO and opportunity yield, signed distances to both limits,
+nearest/farthest margins, and a reset button.</p>
+<p>For a normal process with fixed specifications and constant σ, let Z
+be the initial distance to either limit and s the signed mean shift in σ
+units. Φ denotes the standard normal cumulative distribution.</p>
+<p><strong>DPMO = [Φ(−Z−s) + Φ(s−Z)] × 1,000,000</strong></p>
+<p><strong>Opportunity yield (%) = 100 − DPMO/10,000.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th style="text-align: right;">Left-tail DPMO</th>
+<th style="text-align: right;">Right-tail DPMO</th>
+<th style="text-align: right;">Total DPMO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6σ, shift +0σ</td>
+<td style="text-align: right;">0.000986587645</td>
+<td style="text-align: right;">0.000986587645</td>
+<td style="text-align: right;">0.00197317529</td>
+</tr>
+<tr class="even">
+<td>6σ, shift +1.5σ</td>
+<td style="text-align: right;">3.19089167e-08</td>
+<td style="text-align: right;">3.39767312</td>
+<td style="text-align: right;">3.39767316</td>
+</tr>
+<tr class="odd">
+<td>6σ, shift -1.5σ</td>
+<td style="text-align: right;">3.39767312</td>
+<td style="text-align: right;">3.19089167e-08</td>
+<td style="text-align: right;">3.39767316</td>
+</tr>
+<tr class="even">
+<td>4σ, shift +1.5σ</td>
+<td style="text-align: right;">0.0189895625</td>
+<td style="text-align: right;">6209.66533</td>
+<td style="text-align: right;">6209.68432</td>
+</tr>
+<tr class="odd">
+<td>3σ, shift +0σ</td>
+<td style="text-align: right;">1349.89803</td>
+<td style="text-align: right;">1349.89803</td>
+<td style="text-align: right;">2699.79606</td>
+</tr>
+<tr class="even">
+<td>3σ, shift +1.5σ</td>
+<td style="text-align: right;">3.39767312</td>
+<td style="text-align: right;">66807.2013</td>
+<td style="text-align: right;">66810.5989</td>
+</tr>
+</tbody>
+</table>
+<p>At 4σ with +1.5σ shift, the nearest margin is 2.5σ, farthest 5.5σ,
+total DPMO is 6,209.6843 and yield is 99.3790316%. At 6σ, move the shift
+from 0 to 1.5: DPMO rises from approximately 0.002 to 3.4. Reversing the
+shift swaps the tails. Negative signed margins indicate that the mean is
+outside a specification limit. Tiny tail areas are not visually
+distinguishable at full curve scale.</p>
+<h2 id="calculate-it-yourself-in-microsoft-excel">4. Calculate it
+yourself in Microsoft Excel</h2>
+<p>This makes an excellent live demonstration during training.</p>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Excel formula</th>
+<th style="text-align: right;">DPMO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>±3σ, centered</td>
+<td><code>=2*NORM.S.DIST(-3,TRUE)*1000000</code></td>
+<td style="text-align: right;">2,699.80</td>
+</tr>
+<tr class="even">
+<td>±6σ, centered</td>
+<td><code>=2*NORM.S.DIST(-6,TRUE)*1000000</code></td>
+<td style="text-align: right;">0.001973</td>
+</tr>
+<tr class="odd">
+<td>6σ with 1.5σ shift, nearest tail</td>
+<td><code>=NORM.S.DIST(-4.5,TRUE)*1000000</code></td>
+<td style="text-align: right;">3.397673</td>
+</tr>
+<tr class="even">
+<td>6σ with 1.5σ shift, both tails</td>
+<td><code>=(NORM.S.DIST(-4.5,TRUE)+NORM.S.DIST(-7.5,TRUE))*1000000</code></td>
+<td style="text-align: right;">3.397673</td>
+</tr>
+</tbody>
+</table>
+<p>The underlying calculation is:</p>
+<p><strong>6σ − 1.5σ = 4.5σ</strong></p>
+<p><strong>P(Z &gt; 4.5) × 1,000,000 = 3.397673 ≈ 3.4 DPMO</strong></p>
+<p>The opposite tail is 7.5σ away and adds only about 0.000000032 DPMO.
+Both results round to the same six decimal places.</p>
+<h3 id="reusable-excel-model">Reusable Excel model</h3>
+<p>Enter initial sigma level in B2 and signed mean shift in B3.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Excel formula</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Upper margin</td>
+<td><code>=B2-B3</code></td>
+</tr>
+<tr class="even">
+<td>Lower margin</td>
+<td><code>=B2+B3</code></td>
+</tr>
+<tr class="odd">
+<td>Left-tail DPMO</td>
+<td><code>=NORM.S.DIST(-B2-B3,TRUE)*1000000</code></td>
+</tr>
+<tr class="even">
+<td>Right-tail DPMO</td>
+<td><code>=NORM.S.DIST(B3-B2,TRUE)*1000000</code></td>
+</tr>
+<tr class="odd">
+<td>Total DPMO</td>
+<td><code>=(NORM.S.DIST(B3-B2,TRUE)+NORM.S.DIST(-B2-B3,TRUE))*1000000</code></td>
+</tr>
+<tr class="even">
+<td>Opportunity yield</td>
+<td><code>=1-(NORM.S.DIST(B3-B2,TRUE)+NORM.S.DIST(-B2-B3,TRUE))</code></td>
+</tr>
+</tbody>
+</table>
+<p>Format the yield cell as a percentage. At 6 and 1.5, yield is
+approximately 99.9996602%.</p>
+<h2 id="sigma-benchmarks-with-and-without-shift">5. Sigma benchmarks —
+with and without shift</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sigma level</th>
+<th style="text-align: right;">Centered process DPMO (both tails)</th>
+<th style="text-align: right;">Conventional DPMO (1.5σ shift, nearest
+tail)</th>
+<th style="text-align: right;">Exact shifted DPMO (both tails)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1σ</td>
+<td style="text-align: right;">317,311</td>
+<td style="text-align: right;">691,462</td>
+<td style="text-align: right;">697,672.126600</td>
+</tr>
+<tr class="even">
+<td>2σ</td>
+<td style="text-align: right;">45,500</td>
+<td style="text-align: right;">308,538</td>
+<td style="text-align: right;">308,770.167805</td>
+</tr>
+<tr class="odd">
+<td>3σ</td>
+<td style="text-align: right;">2,700</td>
+<td style="text-align: right;">66,807</td>
+<td style="text-align: right;">66,810.598942</td>
+</tr>
+<tr class="even">
+<td>4σ</td>
+<td style="text-align: right;">63.34</td>
+<td style="text-align: right;">6,210</td>
+<td style="text-align: right;">6,209.684315</td>
+</tr>
+<tr class="odd">
+<td>5σ</td>
+<td style="text-align: right;">0.5733</td>
+<td style="text-align: right;">233</td>
+<td style="text-align: right;">232.629119</td>
+</tr>
+<tr class="even">
+<td>6σ</td>
+<td style="text-align: right;">0.001973</td>
+<td style="text-align: right;">3.4</td>
+<td style="text-align: right;">3.397673</td>
+</tr>
+</tbody>
+</table>
+<p>The conventional benchmark table uses the nearest-tail approximation;
+an exact two-sided calculation can differ, particularly at lower sigma
+levels. At 1σ with a 1.5σ shift, the mean is already outside the nearer
+specification.</p>
+<p><strong>Important teaching point:</strong> The 1.5σ shift is an
+engineering benchmarking convention, not a mathematical law or a
+guarantee that every process will drift by exactly 1.5σ.</p>
+<h2 id="practical-example-bottle-filling">6. Practical example — bottle
+filling</h2>
+<p>Suppose LSL = 488 mL, USL = 512 mL, initial mean = 500 mL and σ = 2
+mL. Each limit is initially 12/2 = 6σ away. A +1.5σ shift moves the mean
+by 3 mL to 503 mL. The upper margin becomes (512−503)/2 = 4.5σ and lower
+margin (503−488)/2 = 7.5σ. The predicted DPMO is approximately 3.4 for
+this single modeled fill-volume opportunity per bottle. This is a model
+prediction, not measured factory performance.</p>
+<p>For actual inspection counts, DPMO = defects / total defined
+opportunities × 1,000,000. For example, 6 defects in 100 bottles with 3
+opportunities each gives 20,000 DPMO. If four bottles are defective,
+unit yield is 96%, not 98% (the opportunity yield).</p>
+<h2 id="misconceptions-and-limitations">7. Misconceptions and
+limitations</h2>
+<ul>
+<li>±3σ normal coverage is not the definition of Six Sigma quality.</li>
+<li>Specification limits are not control limits.</li>
+<li>The shift is a convention; validate real stability, distribution and
+measurement quality before predicting defects.</li>
+<li>A capability index alone does not prove 3.4 DPMO.</li>
+<li>Expected opportunity yield is not necessarily defect-free unit
+yield.</li>
+</ul>
+<h2 id="practice-with-solutions">8. Practice with solutions</h2>
+<ol type="1">
+<li>At 6σ and zero shift, what is total DPMO?
+<strong>0.001973.</strong></li>
+<li>At 6σ and −1.5σ shift, which tail dominates? <strong>Left; total
+remains 3.397673.</strong></li>
+<li>At 4σ and +1.5σ shift, what are the margins? <strong>Upper 2.5σ,
+lower 5.5σ.</strong></li>
+<li>With 488–512 mL limits and σ = 4 mL, what is centered sigma level?
+<strong>3σ; 2,699.80 DPMO.</strong></li>
+</ol>
+<h2 id="further-learning">9. Further learning</h2>
+<ul>
+<li><a
+href="https://www.qualitygurus.com/why-is-6-sigma-equal-to-3-4-dpmo/">Quality
+Gurus — Why is 6 Sigma equal to 3.4 DPMO?</a></li>
+<li><a
+href="https://ocw.mit.edu/courses/16-660j-introduction-to-lean-six-sigma-methods-january-iap-2012/37dbc58f0c1f92641a4550b1a9a70685_MIT16_660JIAP12_3-6.pdf#page=23">MIT
+OpenCourseWare — Six Sigma Basics</a></li>
+<li><a
+href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm">NIST
+— Normal distribution</a></li>
+<li><a
+href="https://www.youtube.com/results?search_query=1.5+sigma+shift+3.4+DPMO">YouTube
+search — 1.5 sigma shift and 3.4 DPMO</a></li>
+</ul>
+<p>Start with Quality Gurus, then MIT, then reproduce the Excel
+calculations. Links are carried forward from the learning discussion;
+availability has not been rechecked in this revision.</p>
+<script>
+const $=id=>document.getElementById(id);function tail(x){if(x<0)return 1-tail(-x);let n=2000,h=(Math.max(12,x+1)-x)/n,sum=0;for(let i=0;i<=n;i++){let t=x+i*h;sum+=(i===0||i===n?1:i%2?4:2)*Math.exp(-t*t/2)/Math.sqrt(2*Math.PI)}return sum*h/3}function draw(){let z=+$('z').value,s=+$('s').value,d=(tail(z-s)+tail(z+s))*1e6;let X=x=>400+40*x,Y=(x,m)=>245-175*Math.exp(-((x-m)**2)/2);let path=m=>Array.from({length:401},(_,i)=>{let x=-9+i*18/400;return (i?'L':'M')+X(x)+','+Y(x,m)}).join(' ');let p='<line x1="40" x2="760" y1="245" y2="245" stroke="#64748b"/>';for(let i=-8;i<=8;i++)p+=`<text x="${X(i)}" y="267" text-anchor="middle" font-size="12">${i}σ</text>`;for(let v of [-z,z])p+=`<line x1="${X(v)}" x2="${X(v)}" y1="35" y2="245" stroke="#c24141" stroke-width="2"/><text x="${X(v)}" y="25" text-anchor="middle" fill="#c24141">${v<0?'LSL':'USL'}</text>`;p+=`<path d="${path(0)}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5"/><path d="${path(s)}" fill="none" stroke="#087f83" stroke-width="3"/><line x1="${X(s)}" x2="${X(s)}" y1="70" y2="245" stroke="#087f83" stroke-dasharray="4 4"/>`;$('plot').innerHTML=p;$('sv').textContent=s.toFixed(1);$('dp').textContent=d.toLocaleString('en-US',{maximumFractionDigits:6});$('yield').textContent=(100-d/10000).toFixed(7)+'%';$('lo').textContent=(z+s).toFixed(1)+'σ';$('hi').textContent=(z-s).toFixed(1)+'σ';$('near').textContent=(z-Math.abs(s)).toFixed(1)+'σ';$('far').textContent=(z+Math.abs(s)).toFixed(1)+'σ';$('left').textContent=(tail(z+s)*1e6).toPrecision(7);$('right').textContent=(tail(z-s)*1e6).toPrecision(7);$('formula').textContent=`Excel: =(NORM.S.DIST(${s-z},TRUE)+NORM.S.DIST(${-z-s},TRUE))*1000000`;let a=z-Math.abs(s),b=a+3,lo=a-1,peak=Math.exp(-(Math.max(0,a)**2)/2),scale=Math.max(peak,Math.exp(-(Math.max(0,lo)**2)/2)),xx=t=>50+(t-lo)*175,yy=t=>180-150*Math.exp(-t*t/2)/scale,pp=(l,r)=>Array.from({length:201},(_,i)=>{let t=l+(r-l)*i/200;return `${i?'L':'M'}${xx(t)},${yy(t)}`}).join(' ');$('zoom').innerHTML=`<path d="${pp(a,b)} L${xx(b)},180 L${xx(a)},180 Z" fill="#f59e0b" opacity=".5"/><path d="${pp(lo,b)}" fill="none" stroke="#087f83" stroke-width="3"/><path d="M50 180 H750 M${xx(a)} 15 V180" stroke="#c24141"/><text x="${xx(a)}" y="205" text-anchor="middle">${a.toFixed(1)}σ limit</text><text x="420" y="25">Shaded: beyond nearer limit (partial view)</text>`;$('calc').textContent=`DPMO = [Φ(−(${(z-s).toFixed(1)})) + Φ(−(${(z+s).toFixed(1)}))] × 1,000,000`;} $('z').onchange=draw;$('s').oninput=draw;$('reset').onclick=()=>{$('z').value=6;$('s').value=1.5;draw()};draw();</script>
+<h2 id="understanding-the-generalized-dpmo-formula-in-depth">10.
+Understanding the generalized DPMO formula in depth</h2>
+<p><strong>DPMO = [Φ(−Z−s) + Φ(s−Z)] × 1,000,000</strong></p>
+<h3 id="meaning-of-each-symbol">10.1 Meaning of each symbol</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Z</td>
+<td>Initial distance from the centered mean to either specification, in
+standard deviations</td>
+</tr>
+<tr class="even">
+<td>s</td>
+<td>Signed mean shift in standard deviations; positive means
+rightward</td>
+</tr>
+<tr class="odd">
+<td>Φ(z)</td>
+<td>Standard normal cumulative distribution function (CDF)</td>
+</tr>
+<tr class="even">
+<td>Φ(−Z−s)</td>
+<td>Probability below LSL</td>
+</tr>
+<tr class="odd">
+<td>Φ(s−Z)</td>
+<td>Probability above USL</td>
+</tr>
+<tr class="even">
+<td>1,000,000</td>
+<td>Converts probability to expected defects per million
+opportunities</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-does-φ-capital-phi-mean">10.2 What does Φ (capital Phi)
+mean?</h3>
+<p>Φ(z) is the area under the standard normal density to the left of z.
+For a standard normal random variable U, Φ(z) = P(U ≤ z). Its mean is
+zero and standard deviation is one. The total area is one.</p>
+<p>In Excel, <code>=NORM.S.DIST(z,TRUE)</code> returns cumulative
+probability. FALSE returns probability density (curve height), not
+probability of a tail.</p>
+<section id="phi-demo"><h3>Interactive Φ(z) — cumulative probability</h3><label>Z-score: <b id="pv">−1.5</b><input id="ps" type="range" min="-4" max="4" step="0.1" value="-1.5"></label><svg id="phiplot" viewBox="0 0 800 260" role="img" aria-label="Standard normal cumulative probability shaded to the left"></svg><div class="metrics"><div>Φ(z)<strong id="pc"></strong></div><div>Shaded area<strong id="pa"></strong></div></div><p id="pf"></p></section>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">z</th>
+<th style="text-align: right;">Φ(z)</th>
+<th style="text-align: right;">Area percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">-3</td>
+<td style="text-align: right;">0.001349898</td>
+<td style="text-align: right;">0.134990%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">-2</td>
+<td style="text-align: right;">0.022750132</td>
+<td style="text-align: right;">2.275013%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">-1</td>
+<td style="text-align: right;">0.158655254</td>
+<td style="text-align: right;">15.865525%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">+0</td>
+<td style="text-align: right;">0.500000000</td>
+<td style="text-align: right;">50.000000%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">+1</td>
+<td style="text-align: right;">0.841344746</td>
+<td style="text-align: right;">84.134475%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">+2</td>
+<td style="text-align: right;">0.977249868</td>
+<td style="text-align: right;">97.724987%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">+3</td>
+<td style="text-align: right;">0.998650102</td>
+<td style="text-align: right;">99.865010%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="visualize-the-centered-and-shifted-processes">10.3 Visualize the
+centered and shifted processes</h3>
+<p>Initially the mean is midway between fixed LSL and USL. Both margins
+are 6σ. After a +1.5σ shift, the lower margin is 7.5σ and the upper
+margin is 4.5σ. The standard deviation does not change.</p>
+<pre class="text"><code>Centered:   LSL |-------- 6σ -------- μ -------- 6σ --------| USL
+Shifted:    LSL |---------- 7.5σ ---------- μ′ ---- 4.5σ ----| USL</code></pre>
+<section><h3>Centered and shifted six-sigma curves</h3><svg id="fixedplot" viewBox="0 0 800 260" role="img" aria-label="Centered and shifted normal distributions with fixed limits"></svg><p>Dashed: original mean 0; teal: shifted mean +1.5σ. Lower margin 7.5σ; upper margin 4.5σ.</p></section>
+<h3 id="derive-the-formula-from-the-measurement-scale">10.4 Derive the
+formula from the measurement scale</h3>
+<p>Let μ₀ be the original mean, σ the standard deviation, and X the
+measured characteristic. Then LSL = μ₀ − Zσ, USL = μ₀ + Zσ and shifted
+mean μ₁ = μ₀ + sσ. Under the model X is normal with mean μ₁ and standard
+deviation σ. Standardize using U = (X − μ₁)/σ.</p>
+<p><strong>Step 1 — Left tail (below LSL)</strong></p>
+<p>(LSL − μ₁)/σ = −Z − s. Thus P(X &lt; LSL) = Φ(−Z−s).</p>
+<p>For Z = 6 and s = 1.5: Φ(−7.5) = 0.0000000000000319089167.</p>
+<p>Excel: <code>=NORM.S.DIST(-7.5,TRUE)</code></p>
+<p><strong>Step 2 — Right tail (above USL)</strong></p>
+<p>(USL − μ₁)/σ = Z − s. The CDF gives the left area, so the right area
+is 1 − Φ(Z−s). By symmetry, 1 − Φ(x) = Φ(−x). Therefore the right-tail
+probability is Φ(s−Z).</p>
+<p>For Z = 6 and s = 1.5: Φ(−4.5) = 0.000003397673125.</p>
+<p>Excel: <code>=NORM.S.DIST(-4.5,TRUE)</code></p>
+<p>Using the negative argument directly avoids subtracting a probability
+very close to one from one, which can lose numerical precision.</p>
+<p><strong>Step 3 — Add the probabilities.</strong> A single measured
+characteristic cannot be simultaneously below LSL and above USL. These
+mutually exclusive events have probabilities that can be added.</p>
+<p><strong>Step 4 — Multiply by one million.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th style="text-align: right;">Expected DPMO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Left tail</td>
+<td style="text-align: right;">0.0000000319089</td>
+</tr>
+<tr class="even">
+<td>Right tail</td>
+<td style="text-align: right;">3.39767312473</td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td style="text-align: right;">3.39767315664</td>
+</tr>
+<tr class="even">
+<td>Conventional rounded benchmark</td>
+<td style="text-align: right;"><strong>3.4</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="interactive-formula-calculator">10.5 Interactive formula
+calculator</h3>
+<p>Use the main interactive demonstration in Section 3 to vary Z and s.
+Observe the substituted Φ arguments, both tail contributions, total DPMO
+and yield. For a negative shift the tails exchange roles. Signed margins
+can be negative when the mean lies outside a limit; they are not
+absolute distances.</p>
+<h3 id="reusable-excel-cell-by-cell-model">10.6 Reusable Excel
+cell-by-cell model</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Cell</th>
+<th>Description</th>
+<th>Value or formula</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B2</td>
+<td>Original sigma level Z</td>
+<td><code>6</code></td>
+</tr>
+<tr class="even">
+<td>B3</td>
+<td>Signed mean shift s</td>
+<td><code>1.5</code></td>
+</tr>
+<tr class="odd">
+<td>B5</td>
+<td>Lower signed margin</td>
+<td><code>=B2+B3</code></td>
+</tr>
+<tr class="even">
+<td>B6</td>
+<td>Upper signed margin</td>
+<td><code>=B2-B3</code></td>
+</tr>
+<tr class="odd">
+<td>B8</td>
+<td>Left-tail probability</td>
+<td><code>=NORM.S.DIST(-B5,TRUE)</code></td>
+</tr>
+<tr class="even">
+<td>B9</td>
+<td>Right-tail probability</td>
+<td><code>=NORM.S.DIST(-B6,TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td>B11</td>
+<td>Left-tail DPMO</td>
+<td><code>=B8*1000000</code></td>
+</tr>
+<tr class="even">
+<td>B12</td>
+<td>Right-tail DPMO</td>
+<td><code>=B9*1000000</code></td>
+</tr>
+<tr class="odd">
+<td>B14</td>
+<td>Total DPMO</td>
+<td><code>=SUM(B11:B12)</code></td>
+</tr>
+<tr class="even">
+<td>B15</td>
+<td>Opportunity yield</td>
+<td><code>=1-SUM(B8:B9)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Format B15 as a percentage. Alternatively use the single formula:</p>
+<p><code>=(NORM.S.DIST(-B2-B3,TRUE)+NORM.S.DIST(B3-B2,TRUE))*1000000</code></p>
+<h3 id="special-case-zero-shift">10.7 Special case: zero shift</h3>
+<p>Set s = 0. Both terms become Φ(−Z), so <strong>DPMO = 2 × Φ(−Z) ×
+1,000,000</strong>. Both tails are equally probable.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Z</th>
+<th style="text-align: right;">Shift</th>
+<th style="text-align: right;">Left-tail DPMO</th>
+<th style="text-align: right;">Right-tail DPMO</th>
+<th style="text-align: right;">Total DPMO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1349.89803</td>
+<td style="text-align: right;">1349.89803</td>
+<td style="text-align: right;">2699.79606</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">3.39767312</td>
+<td style="text-align: right;">66807.2013</td>
+<td style="text-align: right;">66810.5989</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">31.6712418</td>
+<td style="text-align: right;">31.6712418</td>
+<td style="text-align: right;">63.3424837</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">0.0189895625</td>
+<td style="text-align: right;">6209.66533</td>
+<td style="text-align: right;">6209.68432</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.000986587645</td>
+<td style="text-align: right;">0.000986587645</td>
+<td style="text-align: right;">0.00197317529</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">3.19089167e-08</td>
+<td style="text-align: right;">3.39767312</td>
+<td style="text-align: right;">3.39767316</td>
+</tr>
+</tbody>
+</table>
+<h3 id="beverage-bottle-filling-example">10.8 Beverage bottle-filling
+example</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th style="text-align: right;">Illustrative value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Target and initial mean</td>
+<td style="text-align: right;">500 mL</td>
+</tr>
+<tr class="even">
+<td>LSL</td>
+<td style="text-align: right;">488 mL</td>
+</tr>
+<tr class="odd">
+<td>USL</td>
+<td style="text-align: right;">512 mL</td>
+</tr>
+<tr class="even">
+<td>Standard deviation</td>
+<td style="text-align: right;">2 mL</td>
+</tr>
+<tr class="odd">
+<td>Initial sigma level</td>
+<td style="text-align: right;">12/2 = 6</td>
+</tr>
+<tr class="even">
+<td>Mean shift</td>
+<td style="text-align: right;">1.5 × 2 = 3 mL</td>
+</tr>
+<tr class="odd">
+<td>Shifted mean</td>
+<td style="text-align: right;">503 mL</td>
+</tr>
+<tr class="even">
+<td>Lower margin</td>
+<td style="text-align: right;">(503−488)/2 = 7.5</td>
+</tr>
+<tr class="odd">
+<td>Upper margin</td>
+<td style="text-align: right;">(512−503)/2 = 4.5</td>
+</tr>
+</tbody>
+</table>
+<p>The expected combined underfill and overfill rate is approximately
+3.4 per million bottles, assuming one fill-volume opportunity per bottle
+and the specified normal model. It is not a measured factory defect
+rate.</p>
+<h3 id="assumptions-and-limitations">10.9 Assumptions and
+limitations</h3>
+<p>The original process is centered between two fixed specification
+limits; the modeled distribution is normal, σ remains constant and the
+mean moves by sσ. The 1.5σ shift is an engineering benchmarking
+convention, not a mathematical law or a guarantee of actual drift.
+Validate the measurement system, process stability and distribution
+before applying the model to real data.</p>
+<h3 id="remember-the-formula">10.10 Remember the formula</h3>
+<p><strong>DPMO = (left-tail probability + right-tail probability) ×
+1,000,000.</strong></p>
+<p>The two Φ expressions simply represent the areas outside the
+specification limits. For a centered six-sigma process the result is
+about 0.002 DPMO; with the conventional 1.5σ shift it is about 3.4
+DPMO.</p>
+<script>
+function phiGraph(){let v=+$('ps').value,X=x=>400+85*x,Y=x=>210-165*Math.exp(-x*x/2),path=(a,b)=>Array.from({length:401},(_,i)=>{let x=a+(b-a)*i/400;return `${i?'L':'M'}${X(x)},${Y(x)}`}).join(' ');$('phiplot').innerHTML=`<path d="${path(-4,v)} L${X(v)},210 L${X(-4)},210 Z" fill="#0d9488" opacity=".35"/><path d="${path(-4,4)}" fill="none" stroke="#163047" stroke-width="2.5"/><path d="M60 210 H740 M${X(v)} 210 V${Y(v)}" stroke="#087f83"/>`+Array.from({length:9},(_,i)=>`<text x="${X(i-4)}" y="232" text-anchor="middle">${i-4}</text>`).join('');let q=tail(-v);$('pv').textContent=v.toFixed(1);$('pc').textContent=q.toFixed(9);$('pa').textContent=(q*100).toFixed(6)+'%';$('pf').textContent=`Excel: =NORM.S.DIST(${v.toFixed(1)},TRUE)`;}
+$('ps').oninput=phiGraph;phiGraph();
+{let X=x=>400+48*x,Y=(x,m)=>210-150*Math.exp(-((x-m)**2)/2),path=m=>Array.from({length:401},(_,i)=>{let x=-7.5+i*15/400;return `${i?'L':'M'}${X(x)},${Y(x,m)}`}).join(' ');$('fixedplot').innerHTML=`<path d="M40 210 H760" stroke="#64748b"/><path d="${path(0)}" fill="none" stroke="#64748b" stroke-dasharray="6 5" stroke-width="2"/><path d="${path(1.5)}" fill="none" stroke="#087f83" stroke-width="3"/>`+[-6,6].map(x=>`<path d="M${X(x)} 25 V210" stroke="#c24141" stroke-width="2"/><text x="${X(x)}" y="18" text-anchor="middle">${x<0?'LSL':'USL'}</text>`).join('')+`<text x="${X(0)}" y="230" text-anchor="middle">0</text><text x="${X(1.5)}" y="250" text-anchor="middle">+1.5σ</text>`;}
+</script></body></html>
