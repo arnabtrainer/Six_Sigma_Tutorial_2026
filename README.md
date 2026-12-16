@@ -145,7 +145,8 @@ The manual and workbook contain additional public learning references, including
 The course includes knowledge checks, worked examples and independent practice. Completion of these materials alone does not confer an externally accredited Lean Six Sigma belt or professional certification. Any formal assessment or certification requirements should be specified separately by the training provider.
 
 * 🔴 **Assessment link for Day-1:** <https://bit.ly/4D3D89r_> <br>
-* 🔴 **Assessment link for Day-2:** <https://bit.ly/4ALxGGd_>
+* 🔴 **Assessment link for Day-2:** <https://bit.ly/4ALxGGd_> <br>
+* 🔴 **Assessment link for Kaizen:** <https://bit.ly/2Nm8Kn0_>
 
 ## ✅ Attribution and usage
 
