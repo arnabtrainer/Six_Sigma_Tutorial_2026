@@ -2,9 +2,9 @@
 
 **Corporate Training Programme | Moon Beverages | Coca-Cola Products Manufacturing**
 
-For this particular training assignment, I recommend making the exercises as close as possible to the participants' day-to-day operational activities. The assignments should encourage them to think about actual manufacturing challenges, identify improvement opportunities, perform calculations and present their recommendations.
+These are the recommended exercises as close as possible to the participants' day-to-day operational activities. The assignments should encourage them to think about actual manufacturing challenges, identify improvement opportunities, perform calculations and present their recommendations.
 
-I have designed the following **15 practical assignments**, covering production, quality control, maintenance, packaging, warehousing, utilities and operational excellence.
+Here are the following **15 practical assignments**, covering production, quality control, maintenance, packaging, warehousing, utilities and operational excellence.
 
 All numerical datasets and case studies below are hypothetical training examples, not actual Moon Beverages production data. Participants may use their own plant observations wherever appropriate and authorized.
 
@@ -294,13 +294,12 @@ Assume each bottle receives one inspection opportunity per characteristic, all b
 
 Use the following formulas:
 
-\\[ C_p=\frac{USL-LSL}{6\sigma} \\]
-
-\\[ C\_{pu}=\frac{USL-\mu}{3\sigma} \\]
-
-\\[ C\_{pl}=\frac{\mu-LSL}{3\sigma} \\]
-
-\\[ C\_{pk}=\min(C\_{pu},C\_{pl}) \\]
+| Capability index | Formula |
+|---|---|
+| Cp | (USL − LSL) / (6 × σ) |
+| Cpu | (USL − μ) / (3 × σ) |
+| Cpl | (μ − LSL) / (3 × σ) |
+| Cpk | MIN(Cpu, Cpl) |
 
 For both exercises, assume a stable process with approximately normal data and that the given standard deviation represents within-process variation.
 
