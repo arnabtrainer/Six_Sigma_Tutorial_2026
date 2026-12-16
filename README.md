@@ -1,4 +1,4 @@
-# Lean Six Sigma
+# ☑️ Lean Six Sigma
 
 **Illustrated learning manual · Presentation · Excel practical exercises · Interactive statistical demonstrations**
 
@@ -7,13 +7,13 @@ A practical, modular learning resource for understanding Lean Six Sigma and appl
 **Course materials:** Arnab – Corporate Trainings  
 **Core course revision:** LSS-2026-12-R1 (12 December 2026)
 
-## About the course
+## ✅ About the course
 
 The course connects Lean thinking with data-driven problem solving through **DMAIC — Define, Measure, Analyze, Improve and Control**. It also introduces Design for Six Sigma (DFSS) and the DMADV roadmap for new products and processes.
 
 The materials are belt-neutral and can be used for corporate workshops, guided practice or independent learning. Examples use fictional learning datasets; the methods should be adapted to actual organizational requirements.
 
-## Learning objectives
+## ✅ Learning objectives
 
 By working through the course, learners can develop the ability to:
 
@@ -26,7 +26,7 @@ By working through the course, learners can develop the ability to:
 - Interpret control charts and establish sustainable control plans.
 - Distinguish DMAIC from DMADV and use Excel and approved AI tools responsibly.
 
-## Repository contents
+## ✅ Repository contents
 
 Place the following files in the repository root to use the relative links below. The three core files form a synchronized course pack; the DPMO files are supplementary resources.
 
@@ -39,7 +39,7 @@ Place the following files in the repository root to use the relative links below
 | Interactive DPMO tutorial | [Understand_3_4_DPMO_Expanded.html](Understand_3_4_DPMO_Expanded.html) | Browser-based probability and mean-shift demonstrations |
 | DPMO demonstration workbook | [DPMO_Formula_Demonstration.xlsx](DPMO_Formula_Demonstration.xlsx) | Seven worksheets with editable inputs, calculations and charts |
 
-## Curriculum
+## ✅ Curriculum
 
 | Module | Topics | Manual pages |
 |---|---|---:|
@@ -56,7 +56,7 @@ Place the following files in the repository root to use the relative links below
 | 11. Reference | Glossary and Excel formulas | 79–85 |
 | 12. Further learning | Reflection and public learning resources | 86–90 |
 
-## Practical Excel exercises
+## ✅ Practical Excel exercises
 
 Open `START_HERE` in the main workbook. Each `Wxx` sheet contains a worked example; its corresponding `Pxx` sheet provides independent practice. Use `Manual_Examples` for additional illustrated calculations.
 
@@ -77,7 +77,7 @@ Open `START_HERE` in the main workbook. Each `Wxx` sheet contains a worked examp
 | W10 / P10 | Before–after comparison | Improve | 2 |
 | W11 / P11 | p-chart / SPC | Control | 2 |
 
-## Supplementary learning: Why 3.4 DPMO?
+## ✅ Supplementary learning: Why 3.4 DPMO?
 
 For a normal process initially centered between fixed symmetric specification limits, with constant standard deviation, the expected two-tail DPMO is:
 
@@ -105,7 +105,7 @@ The 1.5σ shift is a benchmarking convention, not a universal law of process beh
 
 The supplementary workbook includes `Live_Demo`, `Scenario_Table`, `Benchmarks`, `Phi_and_Curves`, `Excel_Formulas`, `Bottle_Filling` and `Guide`. In the HTML tutorial, experiment with sigma levels and signed mean shifts, explore cumulative probability and compare the two defect tails.
 
-## Suggested two-day learning pathway
+## ✅ Suggested two-day learning pathway
 
 A flexible 13-hour instructional pathway (6.5 hours per day, excluding breaks):
 
@@ -116,7 +116,7 @@ A flexible 13-hour instructional pathway (6.5 hours per day, excluding breaks):
 
 Slide 50 bridges Measure and Analyze. For a short workshop, demonstrate advanced statistical exercises and assign unfinished practice for independent learning. The materials are not restricted to this schedule.
 
-## Getting started
+## ✅ Getting started
 
 1. Download or clone the repository and keep the companion files together.
 2. Open the manual and follow the relevant chapter in the presentation.
@@ -126,7 +126,7 @@ Slide 50 bridges Measure and Analyze. For a short workshop, demonstrate advanced
 6. Download the interactive HTML tutorial and open it locally in Chrome, Edge or another modern browser with JavaScript enabled. GitHub's ordinary file preview does not execute the tutorial's JavaScript.
 7. Complete the assessment before consulting the answer explanations.
 
-## Software and prerequisites
+## ✅ Software and prerequisites
 
 - Basic familiarity with spreadsheets and business processes is helpful.
 - Microsoft Word, PowerPoint and Excel are recommended for the native Office files.
@@ -134,20 +134,20 @@ Slide 50 bridges Measure and Analyze. For a short workshop, demonstrate advanced
 - GitHub or a Markdown reader supporting pipe tables and mathematical notation can display the study notes. Math rendering varies by reader.
 - No macros or specialized statistical software are required for the supplied Excel demonstrations.
 
-## Responsible application and further learning
+## ✅ Responsible application and further learning
 
 Use authorized or fictional data when experimenting with AI. Verify calculations, assumptions, denominators and conclusions against the original data. Do not treat association as proof of causation, capability as proof of stability, or an improved risk score as evidence that a control has been verified.
 
 The manual and workbook contain additional public learning references, including NIST/SEMATECH, Microsoft and other educational resources. Start with the [NIST Engineering Statistics Handbook](https://www.itl.nist.gov/div898/handbook/) for statistical background.
 
-## Assessment and certification
+## ✅ Assessment and certification
 
 The course includes knowledge checks, worked examples and independent practice. Completion of these materials alone does not confer an externally accredited Lean Six Sigma belt or professional certification. Any formal assessment or certification requirements should be specified separately by the training provider.
 
-* **Assessment link for Day-1:** 
-* **Assessment link for Day-2:**
+* 🔴 **Assessment link for Day-1:** https://bit.ly/4D3D89r <br>
+* 🔴 **Assessment link for Day-2:** https://bit.ly/4ALxGGd
 
-## Attribution and usage
+## ✅ Attribution and usage
 
 **Arnab – Corporate Trainings**  
 Website: [www.arnabchakraborty.in](http://www.arnabchakraborty.in)
