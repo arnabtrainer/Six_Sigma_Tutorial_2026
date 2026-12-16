@@ -71,6 +71,8 @@ Consider excessive walking, tool-searching time, changeover delays, water wastag
 
 [Hamara HR - All-in-one HR Super App](https://images.openai.com/static-rsc-4/SrfnF3M3iaIPXIMtmgh4oeEKtZzpIKZpamMBe-pd1NTDseqX5xD-EuqAK2k7ilyYvCmD7jdAHJWmpRQcPEblpwFQ4_mCgE1HtATmLhiZk9nhF1qYU1_tkMKOczcJ5nfVxr5_fOaYhCe9ipQzWf05VY4ssFbGO4izdcdiMfB83Bk?purpose=inline)
 
+<img width="1290" height="860" alt="image" src="https://github.com/user-attachments/assets/048cf4b0-dee3-407e-8450-71d68cbe628b" />
+
 **Objective:** Identify non-value-added activities using the DOWNTIME framework.
 
 **Manual reference:** Section 1.4, pages 12–13.
@@ -99,6 +101,8 @@ Do not classify mandatory food-safety, quality or statutory controls as unnecess
 ## **Assignment 3 — Identify 5S and Poka-Yoke opportunities**
 
 [5S no es limpieza: es un sistema de control visual para la excelencia operativa 👁️](https://images.openai.com/static-rsc-4/t9Jf3j2_aqNVyrk2dEzJjB5eiqDpfE-eIL9-XSh4tEIy-IyiopbvagfXhjUvQHmOr3ClYcCSHoZ5X6ccxUQphzufQPSTozuNT9AiQSnTipt2IZd_uBvNN-9kqOupmf9r3GPgJRz4UzvnS7vm584Zb9XbhplONZMLh0_OnALR9fU?purpose=inline)
+
+<img width="1279" height="720" alt="image" src="https://github.com/user-attachments/assets/5ffe28f3-4451-47fe-abd3-a39ae5e79870" />
 
 **Objective:** Improve workplace organization and prevent human errors.
 
@@ -204,6 +208,8 @@ Actual acceptance limits must come from approved product specifications and appl
 ## **Assignment 6 — Establish the process boundary with SIPOC**
 
 [2026 Beverage Bottling Lines: Cost, Speed, Downtime](https://images.openai.com/static-rsc-4/TddZVJSxF-vmmJjIJoaDsPEIg59DlCks64EO5uh7lI7f_dYTj3s33NruGbcA6ZNjtXoPisV6fw8pXlb9bcI78fGqPS5KnRyiw71uwZoyUw5FX47XRNrpWO1QMAg_L1JnfS9KMBGNrqLHULMQr5jek19IiFi_fC_A-o5duELr6nc?purpose=inline)
+
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/edec19e7-2251-4102-aa45-cb70cbe72273" />
 
 **Objective:** Understand process boundaries and relationships between suppliers, inputs, processes, outputs and customers.
 
