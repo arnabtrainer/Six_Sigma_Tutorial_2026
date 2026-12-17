@@ -1,5 +1,8 @@
 # ☑️ Lean Six Sigma
 
+* **Git Hub Link:** https://github.com/arnabtrainer/Six_Sigma_Tutorial_2026 or https://tinyurl.com/2kd2we7j
+<img width="167" height="171" alt="image" src="https://github.com/user-attachments/assets/52de7299-1f66-403b-9781-ac6d5f8f0f1b" />
+
 **Illustrated learning manual · Presentation · Excel practical exercises · Interactive statistical demonstrations**
 
 A practical, modular learning resource for understanding Lean Six Sigma and applying structured process improvement in manufacturing, service and business operations.
