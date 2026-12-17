@@ -163,3 +163,8 @@ The course includes knowledge checks, worked examples and independent practice. 
 Website: [www.arnabchakraborty.in](http://www.arnabchakraborty.in)
 
 Retain the source acknowledgments in the learning materials. Before publishing publicly, confirm permission to distribute any third-party illustrations or other externally sourced content. No open-source or Creative Commons license is declared by this README; the repository owner should choose appropriate licensing terms before granting reuse rights.
+
+## ✅ Screenshots:
+
+<img width="1466" height="932" alt="image" src="https://github.com/user-attachments/assets/3907e1b2-036d-4638-9b2a-b8808419d7d2" />
+
